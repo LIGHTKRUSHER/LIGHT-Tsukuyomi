@@ -487,10 +487,11 @@ fun TsukuyomiHeader(title: String, subtitle: String) {
                 .border(1.5.dp, GoldBright, CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_launcher_foreground),
+              Icon(
+                imageVector = Icons.Rounded.NightsStay,
                 contentDescription = null,
-                modifier = Modifier.size(38.dp)
+                tint = GoldBright,
+                modifier = Modifier.size(26.dp)
             )
         }
         Spacer(modifier = Modifier.width(12.dp))
