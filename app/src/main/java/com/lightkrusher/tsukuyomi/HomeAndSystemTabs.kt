@@ -94,25 +94,23 @@ fun HomeDashboardTab(
         item {
             Text(strings.quickProfilesTitle, color = GoldBright, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             Spacer(modifier = Modifier.height(8.dp))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(TweaksRepository.quickProfiles) { profile ->
                     Surface(
-                        onClick = { onApplyProfile(profile.commands, profile.name) },
+                        onClick = { onApplyProfile(profile.commands, profile.title) },
                         shape = RoundedCornerShape(16.dp),
                         color = CardDark,
                         border = BorderStroke(1.dp, GoldDim)
                     ) {
                         Column(modifier = Modifier.width(160.dp).padding(14.dp)) {
-                            Icon(profile.icon, contentDescription = null, tint = GoldBright, modifier = Modifier.size(24.dp))
+                            Icon(Icons.Rounded.Bolt, contentDescription = null, tint = GoldBright, modifier = Modifier.size(24.dp))
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text(profile.name, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text(profile.title, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             Text("Preset One-Tap Optimization", color = TextSecondary, fontSize = 11.sp, maxLines = 2)
-
                         }
                     }
                 }
             }
-        }
 
         if (favItems.isNotEmpty()) {
             item {
