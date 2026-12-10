@@ -96,7 +96,9 @@ fun LightTsukuyomiApp() {
 
     var selectedTab by remember { mutableIntStateOf(0) }
     var searchQuery by remember { mutableStateOf("") }
-    var shizukuReady by remember { mutableStateOf(ShizukuExecutor.isPermissionGranted()) }
+    var shizukuReady by remember {
+    mutableStateOf(runCatching { ShizukuExecutor.isPermissionGranted() }.getOrDefault(false))
+}
     val deviceInfo = remember { ShizukuExecutor.getDeviceInfo(context) }
 
     val activeStates = remember { mutableStateMapOf<String, Boolean>() }
@@ -116,7 +118,7 @@ fun LightTsukuyomiApp() {
 
     LaunchedEffect(Unit) {
         while (true) {
-            shizukuReady = ShizukuExecutor.isPermissionGranted()
+            shizukuReady = runCatching { ShizukuExecutor.isPermissionGranted() }.getOrDefault(false)
             delay(2000)
         }
     }
