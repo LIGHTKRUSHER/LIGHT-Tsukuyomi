@@ -811,60 +811,78 @@ onLearnMore = { onLearnMore(item) }
 // ==================== TAB 5: SMART DEBLOATER NON-ROOT ====================
 @Composable
 fun DebloaterTab(strings: AppStrings) {
-val context = LocalContext.current
-val scope = rememberCoroutineScope()
-var apps by remember { mutableStateOf<List>(emptyList()) }
-var filterText by remember { mutableStateOf("") }
-LaunchedEffect(Unit) {
-apps = ShizukuExecutor.getInstalledApps(context)
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var apps by remember { mutableStateOf(listOf<AppItem>()) }
+    var filterText by remember { mutableStateOf("") }
+
+    LaunchedEffect(Unit) {
+        apps = ShizukuExecutor.getInstalledApps(context)
+    }
+
+    val shownApps: List<AppItem> = apps.filter { item ->
+        item.name.contains(filterText, ignoreCase = true) ||
+                item.packageName.contains(filterText, ignoreCase = true)
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 150.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        item {
+            OutlinedTextField(
+                value = filterText,
+                onValueChange = { filterText = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Filter nama aplikasi / package...", fontSize = 12.sp) },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp)
+            )
+        }
+        items(items = shownApps, key = { it.packageName }) { appItem: AppItem ->
+            var enabledState by remember { mutableStateOf(appItem.isEnabled) }
+            Gold25DCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = appItem.name,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            color = TextPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = appItem.packageName,
+                            fontSize = 11.sp,
+                            color = TextSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Switch(
+                        checked = enabledState,
+                        onCheckedChange = { newState ->
+                            scope.launch {
+                                val cmd = if (newState) "pm enable ${appItem.packageName}" else "pm disable-user --user 0 ${appItem.packageName}"
+                                val (ok, msg) = ShizukuExecutor.runCommand(cmd)
+                                if (ok) {
+                                    enabledState = newState
+                                    Toast.makeText(context, "${appItem.name}: ${if (newState) "Aktif" else "Dibekukan"}", Toast.LENGTH_SHORT).show()
+                                } else {
+                                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        },
+                        colors = SwitchDefaults.colors(checkedThumbColor = ObsidianBlack, checkedTrackColor = GoldBright)
+                    )
+                }
+            }
+        }
+    }
 }
-val shownApps = apps.filter {
-it.name.contains(filterText, ignoreCase = true) || it.packageName.contains(filterText, ignoreCase = true)
-}
-LazyColumn(
-modifier = Modifier.fillMaxSize(),
-contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 150.dp),
-verticalArrangement = Arrangement.spacedBy(10.dp)
-) {
-item {
-OutlinedTextField(
-value = filterText,
-onValueChange = { filterText = it },
-modifier = Modifier.fillMaxWidth(),
-placeholder = { Text("Filter nama aplikasi / package...", fontSize = 12.sp) },
-singleLine = true,
-shape = RoundedCornerShape(14.dp)
-)
-}
-items(shownApps) { app ->
-var enabledState by remember { mutableStateOf(app.isEnabled) }
-Gold25DCard {
-Row(verticalAlignment = Alignment.CenterVertically) {
-Column(modifier = Modifier.weight(1f)) {
-Text(app.name, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-Text(app.packageName, fontSize = 11.sp, color = TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-}
-Switch(
-checked = enabledState,
-onCheckedChange = { newState ->
-scope.launch {
-val cmd = if (newState) "pm enable ${app.packageName}" else "pm disable-user --user 0 ${app.packageName}"
-val (ok, msg) = ShizukuExecutor.runCommand(cmd)
-if (ok) {
-enabledState = newState
-Toast.makeText(context, "${app.name}: ${if (newState) "Aktif" else "Dibekukan"}", Toast.LENGTH_SHORT).show()
-} else {
-Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
-}
-}
-},
-colors = SwitchDefaults.colors(checkedThumbColor = ObsidianBlack, checkedTrackColor = GoldBright)
-)
-}
-}
-}
-}
-}
+
 // ==================== TAB 6: SYSTEM SETTINGS INSPECTOR ====================
 @Composable
 fun SystemInspectorTab() {
