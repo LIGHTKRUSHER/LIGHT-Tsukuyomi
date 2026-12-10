@@ -1,4 +1,4 @@
-package com.lightkrusher.tsukuyomi
+package com.lightkrusher.tsukuyomi.
 
 import android.content.pm.PackageManager
 import android.os.Bundle
