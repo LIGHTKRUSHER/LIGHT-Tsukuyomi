@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LIGHT-Tsukuyomi"
+rootProject.name = "LIGHT Tsukuyomi"
 include(":app")
