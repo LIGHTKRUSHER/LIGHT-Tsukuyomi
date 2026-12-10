@@ -89,11 +89,17 @@ fun HomeDashboardTab(
 
         item {
             Text(strings.quickProfilesTitle, color = GoldBright, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-            Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
+            val presets = listOf(
+                Triple("Esports Pro", "Max FPS & Thermal Off", "cmd power set-fixed-performance-mode-enabled true; settings put global window_animation_scale 0.5; settings put global transition_animation_scale 0.5"),
+                Triple("Ultra Touch", "Zero Delay & Swipe Boost", "settings put system pointer_speed 7; settings put secure long_press_timeout 250"),
+                Triple("Battery Chill", "Hemat Daya & Suhu Adem", "cmd power set-fixed-performance-mode-enabled false; settings put global low_power 1"),
+                Triple("Reset Default", "Pulihkan Setelan Pabrik", "cmd power set-fixed-performance-mode-enabled false; settings put global low_power 0; settings put global window_animation_scale 1.0")
+            )
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(TweaksRepository.quickProfiles) { profile ->
+                items(presets) { (pTitle, pDesc, pCmds) ->
                     Surface(
-                        onClick = { onApplyProfile(profile.commands, profile.title) },
+                        onClick = { onApplyProfile(pCmds, pTitle) },
                         shape = RoundedCornerShape(16.dp),
                         color = CardDark,
                         border = BorderStroke(1.dp, GoldDim)
@@ -101,13 +107,12 @@ fun HomeDashboardTab(
                         Column(modifier = Modifier.width(160.dp).padding(14.dp)) {
                             Icon(Icons.Rounded.Bolt, contentDescription = null, tint = GoldBright, modifier = Modifier.size(24.dp))
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text(profile.title, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                            Text("Preset One-Tap Optimization", color = TextSecondary, fontSize = 11.sp, maxLines = 2)
+                            Text(pTitle, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text(pDesc, color = TextSecondary, fontSize = 11.sp, maxLines = 2)
                         }
                     }
                 }
             }
-        }
 
         if (favItems.isNotEmpty()) {
             item {
