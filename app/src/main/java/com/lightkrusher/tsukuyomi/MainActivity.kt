@@ -658,7 +658,7 @@ fun TweakFeatureCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = if (isActive) "● ${strings.statusActive}" else "○ ${strings.statusOff}",
+                    text = if (isActive) "● ACTIVE" else "○ OFF",
                     color = if (isActive) GoldBright else TextSecondary,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold
