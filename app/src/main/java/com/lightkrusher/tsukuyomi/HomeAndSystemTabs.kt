@@ -106,7 +106,8 @@ fun HomeDashboardTab(
                             Icon(profile.icon, contentDescription = null, tint = GoldBright, modifier = Modifier.size(24.dp))
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(profile.name, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                            Text(profile.description, color = TextSecondary, fontSize = 11.sp, maxLines = 2)
+                            Text("Preset One-Tap Optimization", color = TextSecondary, fontSize = 11.sp, maxLines = 2)
+
                         }
                     }
                 }
@@ -115,7 +116,7 @@ fun HomeDashboardTab(
 
         if (favItems.isNotEmpty()) {
             item {
-                Text(strings.favoritesTitle, color = GoldBright, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                Text("★ Tweak Favorit", color = GoldBright, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             }
             items(favItems) { item ->
                 TweakFeatureCard(
