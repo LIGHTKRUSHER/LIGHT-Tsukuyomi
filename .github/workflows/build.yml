@@ -12,6 +12,12 @@ jobs:
       - name: Checkout Kode
         uses: actions/checkout@v4
 
+      - name: Siapkan Ikon & Aset Gambar
+        run: |
+          mkdir -p app/src/main/res/drawable
+          if [ -f "tsukuyomi.png" ]; then cp tsukuyomi.png app/src/main/res/drawable/tsukuyomi.png; fi
+          if [ -f "dev.png" ]; then cp dev.png app/src/main/res/drawable/dev.png; fi
+
       - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
@@ -23,11 +29,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug
+      - name: Build APK
+        run: |
+          gradle assembleDebug
+          mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/LIGHT-Tsukuyomi-v5.2.0.apk
 
       - name: Upload File APK
         uses: actions/upload-artifact@v4
         with:
-          name: LIGHT-Tsukuyomi-v5.1.0
-          path: app/build/outputs/apk/debug/*.apk
+          name: LIGHT-Tsukuyomi-v5.2.0
+          path: app/build/outputs/apk/debug/LIGHT-Tsukuyomi-v5.2.0.apk
+          
