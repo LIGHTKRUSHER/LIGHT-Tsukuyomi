@@ -1,5 +1,8 @@
 package com.lightkrusher.tsukuyomi
 
+import android.app.ActivityManager
+import android.content.Context
+import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -15,13 +18,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
 fun HomeDashboardTab(
-    deviceInfo: DeviceSpecInfo,
+    deviceInfo: Any?,
     strings: AppStrings,
     activeStates: Map<String, Boolean>,
     selectedManualMap: Map<String, String>,
@@ -31,9 +35,16 @@ fun HomeDashboardTab(
     onSelectManual: (TweakItem, ManualOption) -> Unit,
     onInspect: (TweakItem) -> Unit
 ) {
+    val context = LocalContext.current
     val activeCount = activeStates.count { it.value }
     val favItems = remember(favoriteIds.size) {
         TweaksRepository.allTweaks.filter { favoriteIds.contains(it.id) }
+    }
+    val totalRamGb = remember {
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val memInfo = ActivityManager.MemoryInfo()
+        am.getMemoryInfo(memInfo)
+        "${String.format("%.1f", memInfo.totalMem / (1024.0 * 1024.0 * 1024.0))} GB"
     }
 
     LazyColumn(
@@ -56,7 +67,7 @@ fun HomeDashboardTab(
                     ) {
                         Column {
                             Text("SYSTEM TELEMETRY", color = GoldBright, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
-                            Text("${deviceInfo.manufacturer} ${deviceInfo.model}", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                            Text("${Build.MANUFACTURER.uppercase()} ${Build.MODEL}", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                         }
                         Surface(
                             color = GoldPrimary.copy(alpha = 0.18f),
@@ -75,21 +86,21 @@ fun HomeDashboardTab(
 
                     Spacer(modifier = Modifier.height(12.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SpecChip(Modifier.weight(1f), "SOC / CHIPSET", deviceInfo.soc)
-                        SpecChip(Modifier.weight(1f), "ANDROID", "Android ${deviceInfo.androidVersion} (SDK ${deviceInfo.sdkInt})")
+                        SpecChip(Modifier.weight(1f), "HARDWARE / BOARD", Build.HARDWARE.uppercase())
+                        SpecChip(Modifier.weight(1f), "ANDROID", "Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SpecChip(Modifier.weight(1f), "RAM", deviceInfo.totalRam)
-                        SpecChip(Modifier.weight(1f), "DISPLAY", deviceInfo.refreshRate)
+                        SpecChip(Modifier.weight(1f), "TOTAL RAM", totalRamGb)
+                        SpecChip(Modifier.weight(1f), "ARCHITECTURE", Build.SUPPORTED_ABIS.firstOrNull() ?: "ARM64")
                     }
                 }
             }
         }
 
         item {
-            Text(strings.quickProfilesTitle, color = GoldBright, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                        Spacer(modifier = Modifier.height(8.dp))
+            Text("⚡ QUICK PROFILES", color = GoldBright, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Spacer(modifier = Modifier.height(8.dp))
             val presets = listOf(
                 Triple("Esports Pro", "Max FPS & Thermal Off", "cmd power set-fixed-performance-mode-enabled true; settings put global window_animation_scale 0.5; settings put global transition_animation_scale 0.5"),
                 Triple("Ultra Touch", "Zero Delay & Swipe Boost", "settings put system pointer_speed 7; settings put secure long_press_timeout 250"),
@@ -113,10 +124,11 @@ fun HomeDashboardTab(
                     }
                 }
             }
+        }
 
         if (favItems.isNotEmpty()) {
             item {
-                Text("★ Tweak Favorit", color = GoldBright, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                Text("★ TWEAK FAVORIT", color = GoldBright, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             }
             items(favItems) { item ->
                 TweakFeatureCard(
