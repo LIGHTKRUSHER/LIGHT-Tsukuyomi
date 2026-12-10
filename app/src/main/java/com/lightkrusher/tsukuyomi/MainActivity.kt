@@ -551,7 +551,7 @@ deviceInfo: DeviceInfo,
 shizukuReady: Boolean,
 strings: AppStrings,
 activeStates: Map<String, Boolean>,
-favoriteIds: List,
+favoriteIds: List<String>,
 onApplyProfile: (String, String) -> Unit,
 onToggleTweak: (TweakItem, Boolean) -> Unit,
 onLearnMore: (TweakItem) -> Unit
