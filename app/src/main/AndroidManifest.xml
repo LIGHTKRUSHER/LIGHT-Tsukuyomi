@@ -2,11 +2,8 @@
 <manifest xmlns:android="http://android.com"
     xmlns:tools="http://android.com">
 
-    <!-- Izin melihat daftar game & aplikasi sistem (untuk Debloater, Driver Per-Game & Blocker) -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
-
-    <!-- Izin dasar jaringan & pengaturan tampilan -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
@@ -28,7 +25,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Provider Wajib untuk Koneksi Shizuku API (Non-Root ADB) -->
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"
