@@ -1000,7 +1000,7 @@ item {
 Gold25DCard {
 Text(strings.languageTitle, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = GoldBright)
 Spacer(modifier = Modifier.height(10.dp))
-AppLanguage.entries.forEach { lang ->
+AppLanguage.values().forEach { lang ->
 val isSelected = lang == currentLang
 Surface(
 onClick = { onLanguageChange(lang) },
