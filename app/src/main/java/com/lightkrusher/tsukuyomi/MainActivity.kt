@@ -603,12 +603,6 @@ fun TweakFeatureCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(item.title, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f, fill = false))
-                            if (item.isHot) {
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Surface(color = TsukuyomiCrimson, shape = RoundedCornerShape(6.dp)) {
-                                Text("HOT", color = GoldBright, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp))
-                            }
-                        }
 
                     }
                     Text(item.subtitle, color = TextSecondary, fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
