@@ -1,8 +1,8 @@
-name: Build LIGHT-Tsukuyomi APK
+name: Build LIGHT Tsukuyomi APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main,master ]
   workflow_dispatch:
 
 jobs:
